@@ -1,0 +1,84 @@
+/**
+ * 서비스 종료 안내. 처음 화면 맨 위의 띠(ShutdownBanner)와 방에 들어올 때 한 번 뜨는 창(ShutdownModal).
+ * 날짜와 남은 날은 shutdown.ts가 지금 시각으로 계산한다.
+ */
+import { useEffect, useRef, useState } from 'react';
+import { useRoom, useTitle } from '../collab/hooks';
+import { downloadJson, safeFilename } from '../export/exporters';
+import { useLocale, useT } from '../i18n';
+import { shutdownNotice, useNow } from '../shutdown';
+import { toast } from './toast';
+import './Shutdown.css';
+
+export function ShutdownBanner() {
+  const t = useT();
+  const locale = useLocale();
+  const now = useNow();
+  return (
+    <div className="shutdown-banner" role="status" data-testid="shutdown-banner">
+      <strong>{shutdownNotice(t, locale, now)}</strong> {t('shutdown.banner')}
+    </div>
+  );
+}
+
+export function ShutdownModal() {
+  const t = useT();
+  const locale = useLocale();
+  const now = useNow();
+  const room = useRoom();
+  const title = useTitle();
+  const [open, setOpen] = useState(true);
+  const okRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    okRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [open]);
+
+  if (!open) return null;
+
+  const saveJson = () => {
+    try {
+      downloadJson(room.doc, `${safeFilename(title)}.json`);
+      toast(t('toast.jsonSaved'));
+    } catch {
+      toast(t('toast.jsonFailed'), 'error');
+    }
+  };
+
+  return (
+    <div
+      className="shutdown-backdrop"
+      data-testid="shutdown-modal"
+      onPointerDown={(e) => {
+        if (e.target === e.currentTarget) setOpen(false);
+      }}
+    >
+      <div className="shutdown-dialog panel" role="alertdialog" aria-modal="true" aria-labelledby="shutdown-title" aria-describedby="shutdown-body">
+        <h2 id="shutdown-title" className="shutdown-title">
+          {t('shutdown.title')}
+        </h2>
+        <div id="shutdown-body" className="shutdown-body">
+          <p className="shutdown-notice">{shutdownNotice(t, locale, now)}</p>
+          <p>{t('shutdown.room')}</p>
+        </div>
+        <div className="shutdown-actions">
+          <button type="button" className="btn" onClick={saveJson}>
+            {t('export.saveJson')}
+          </button>
+          <button ref={okRef} type="button" className="btn btn-primary" onClick={() => setOpen(false)}>
+            {t('common.confirm')}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

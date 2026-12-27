@@ -627,4 +627,10 @@ export const zhCN: Dictionary = {
   'feedback.sent': '已发送',
   'feedback.rateLimited': '请稍后再试',
   'feedback.failed': '发送失败',
+  'shutdown.title': '服务终止通知',
+  'shutdown.notice': '{app} 将于 {date} 停止服务。',
+  'shutdown.daysLeft': '还剩 {count} 天。',
+  'shutdown.today': '今天停止服务。',
+  'shutdown.banner': '请在此之前将需要的图表保存为 JSON 备份或图片。',
+  'shutdown.room': '停止服务后将无法再打开此房间及其图表，请在此之前将需要的内容保存为 JSON 备份或图片。',
 };

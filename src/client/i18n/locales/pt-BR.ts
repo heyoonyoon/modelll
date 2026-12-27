@@ -628,4 +628,10 @@ export const ptBR: Dictionary = {
   'feedback.sent': 'Enviado',
   'feedback.rateLimited': 'Tente novamente em instantes',
   'feedback.failed': 'Não foi possível enviar',
+  'shutdown.title': 'Encerramento do serviço',
+  'shutdown.notice': 'O {app} será encerrado em {date}.',
+  'shutdown.daysLeft': { one: 'Falta {count} dia.', other: 'Faltam {count} dias.' },
+  'shutdown.today': 'O encerramento é hoje.',
+  'shutdown.banner': 'Salve antes disso os diagramas de que precisar, como backup JSON ou imagem.',
+  'shutdown.room': 'Depois disso, esta sala e seu diagrama não poderão mais ser abertos. Salve antes o que precisar, como backup JSON ou imagem.',
 };

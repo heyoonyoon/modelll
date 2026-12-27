@@ -629,4 +629,10 @@ export const de: Dictionary = {
   'feedback.sent': 'Gesendet',
   'feedback.rateLimited': 'Bitte versuchen Sie es gleich noch einmal',
   'feedback.failed': 'Senden fehlgeschlagen',
+  'shutdown.title': 'Einstellung des Dienstes',
+  'shutdown.notice': '{app} wird am {date} eingestellt.',
+  'shutdown.daysLeft': { one: 'Noch {count} Tag.', other: 'Noch {count} Tage.' },
+  'shutdown.today': 'Der Dienst endet heute.',
+  'shutdown.banner': 'Bitte speichern Sie benötigte Diagramme vorher als JSON-Sicherung oder Bild.',
+  'shutdown.room': 'Danach lassen sich dieser Raum und sein Diagramm nicht mehr öffnen. Bitte speichern Sie Benötigtes vorher als JSON-Sicherung oder Bild.',
 };

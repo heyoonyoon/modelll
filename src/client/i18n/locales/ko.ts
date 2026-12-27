@@ -654,6 +654,14 @@ export const ko = {
   'feedback.sent': '보냈습니다',
   'feedback.rateLimited': '잠시 뒤에 다시 보내 주세요',
   'feedback.failed': '보내지 못했습니다',
+
+  // ───────────── 서비스 종료 안내 ─────────────
+  'shutdown.title': '서비스 종료 안내',
+  'shutdown.notice': '{app} 서비스가 {date}에 종료됩니다.',
+  'shutdown.daysLeft': '{count}일 남았습니다.',
+  'shutdown.today': '오늘 종료됩니다.',
+  'shutdown.banner': '필요한 다이어그램은 그 전에 JSON 백업이나 그림으로 저장해 두세요.',
+  'shutdown.room': '종료되면 이 방과 다이어그램에 더 이상 들어올 수 없으므로 필요한 다이어그램은 그 전에 JSON 백업이나 그림으로 저장해 두세요.',
 } satisfies Record<string, MessageValue>;
 
 /** 사전의 키. 다른 언어 사전과 t()가 이 타입을 쓴다. */

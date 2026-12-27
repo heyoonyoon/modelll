@@ -627,4 +627,10 @@ export const zhTW: Dictionary = {
   'feedback.sent': '已傳送',
   'feedback.rateLimited': '請稍後再試',
   'feedback.failed': '無法傳送',
+  'shutdown.title': '服務終止通知',
+  'shutdown.notice': '{app} 將於 {date} 停止服務。',
+  'shutdown.daysLeft': '還剩 {count} 天。',
+  'shutdown.today': '今天停止服務。',
+  'shutdown.banner': '請在此之前將需要的圖表儲存為 JSON 備份或圖片。',
+  'shutdown.room': '停止服務後將無法再開啟此房間及其圖表，請在此之前將需要的內容儲存為 JSON 備份或圖片。',
 };

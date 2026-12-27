@@ -629,4 +629,10 @@ export const fr: Dictionary = {
   'feedback.sent': 'Envoyé',
   'feedback.rateLimited': 'Réessayez dans un instant',
   'feedback.failed': 'Échec de l’envoi',
+  'shutdown.title': 'Fermeture du service',
+  'shutdown.notice': '{app} fermera le {date}.',
+  'shutdown.daysLeft': { one: 'Il reste {count} jour.', other: 'Il reste {count} jours.' },
+  'shutdown.today': 'La fermeture a lieu aujourd’hui.',
+  'shutdown.banner': 'Enregistrez avant cette date les diagrammes dont vous avez besoin, en sauvegarde JSON ou en image.',
+  'shutdown.room': 'Ensuite, ce salon et son diagramme ne seront plus accessibles : enregistrez avant cette date ce dont vous avez besoin, en sauvegarde JSON ou en image.',
 };

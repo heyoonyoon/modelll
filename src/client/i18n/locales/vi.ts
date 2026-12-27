@@ -627,4 +627,10 @@ export const vi: Dictionary = {
   'feedback.sent': 'Đã gửi',
   'feedback.rateLimited': 'Vui lòng thử lại sau giây lát',
   'feedback.failed': 'Không gửi được',
+  'shutdown.title': 'Thông báo ngừng dịch vụ',
+  'shutdown.notice': '{app} sẽ ngừng hoạt động vào {date}.',
+  'shutdown.daysLeft': 'Còn {count} ngày.',
+  'shutdown.today': 'Dịch vụ ngừng hôm nay.',
+  'shutdown.banner': 'Hãy lưu các sơ đồ cần thiết dưới dạng bản sao lưu JSON hoặc hình ảnh trước thời điểm đó.',
+  'shutdown.room': 'Sau đó sẽ không thể mở phòng này và sơ đồ của nó nữa, vì vậy hãy lưu những gì cần thiết dưới dạng bản sao lưu JSON hoặc hình ảnh trước thời điểm đó.',
 };

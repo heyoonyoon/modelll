@@ -627,4 +627,10 @@ export const en: Dictionary = {
   'feedback.sent': 'Sent',
   'feedback.rateLimited': 'Please try again in a moment',
   'feedback.failed': 'Could not send',
+  'shutdown.title': 'Service ending',
+  'shutdown.notice': '{app} will shut down on {date}.',
+  'shutdown.daysLeft': { one: '{count} day left.', other: '{count} days left.' },
+  'shutdown.today': 'It shuts down today.',
+  'shutdown.banner': 'Please save any diagrams you need as a JSON backup or an image before then.',
+  'shutdown.room': 'After that, this room and its diagram can no longer be opened, so please save what you need as a JSON backup or an image before then.',
 };

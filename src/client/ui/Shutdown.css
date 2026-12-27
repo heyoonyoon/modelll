@@ -1,0 +1,11 @@
+/* 서비스 종료 안내 */
+.shutdown-banner { position: relative; z-index: 11; padding: 10px 16px; background: #fff4e5; border-bottom: 1px solid #f5c27a; color: #7a4100; font-size: 14px; line-height: 1.5; text-align: center; word-break: keep-all; }
+.shutdown-banner strong { font-weight: 700; }
+
+.shutdown-backdrop { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(17, 24, 39, 0.4); }
+.shutdown-dialog { width: min(440px, 100%); padding: 20px 20px 16px; box-shadow: var(--shadow-lg); word-break: keep-all; }
+.shutdown-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; }
+.shutdown-body p { margin: 0 0 8px; line-height: 1.6; color: var(--text); }
+.shutdown-notice { font-weight: 600; color: var(--warning) !important; }
+.shutdown-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+

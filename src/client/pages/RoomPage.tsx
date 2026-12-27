@@ -36,6 +36,7 @@ import type { EntryKind } from '../../shared/telemetry';
 import { ContextMenu } from '../ui/ContextMenu';
 import { TopBar } from '../ui/TopBar';
 import { loadChunk } from '../chunkReload';
+import { ShutdownModal } from '../ui/Shutdown';
 import './RoomPage.css';
 
 // 관계 모델 쪽 pane은 엔진과 함께 따로 내려받는다(탭 제목과 아이콘은 paneMeta에서 바로 가져온다)
@@ -114,6 +115,7 @@ export function RoomLayout({ entry = 'home' }: { entry?: EntryKind }) {
       <ContextMenu />
       <NicknameDialog />
       <BlockedNotice />
+      <ShutdownModal />
     </div>
   );
 }

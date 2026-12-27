@@ -23,6 +23,7 @@ import { HomePreview } from './HomePreview';
 import { HomeStages } from './HomeStages';
 import { extractRoomId, relativeTime } from './homeUtils';
 import { Reveal } from './motion';
+import { ShutdownBanner } from '../ui/Shutdown';
 import './Home.css';
 
 /** 주소로 갈 수 없는 id가 섞여 있으면 뺀다 */
@@ -158,6 +159,7 @@ export function Home() {
           <RailAd side="right" />
         </>
       )}
+      <ShutdownBanner />
       <nav className="home-nav" aria-label={t('home.nav.label')}>
         <div className="home-nav-inner">
           <div className="home-nav-start">

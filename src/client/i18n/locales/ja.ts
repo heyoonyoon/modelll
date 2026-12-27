@@ -627,4 +627,10 @@ export const ja: Dictionary = {
   'feedback.sent': '送信しました',
   'feedback.rateLimited': 'しばらくしてからもう一度お送りください',
   'feedback.failed': '送信できませんでした',
+  'shutdown.title': 'サービス終了のお知らせ',
+  'shutdown.notice': '{app}は{date}にサービスを終了します。',
+  'shutdown.daysLeft': '残り{count}日です。',
+  'shutdown.today': '本日終了します。',
+  'shutdown.banner': '必要なダイアグラムはそれまでにJSONバックアップか画像で保存してください。',
+  'shutdown.room': '終了後はこのルームとダイアグラムを開けなくなります。必要なものはそれまでにJSONバックアップか画像で保存してください。',
 };

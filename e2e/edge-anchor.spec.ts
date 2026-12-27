@@ -12,6 +12,7 @@ const center = (b: { x: number; y: number; width: number; height: number }) => (
 
 test('모서리 연결 점에서 잇고, 끝점을 마름모 변 가운데로 옮기고, 두 번 눌러 자동으로 되돌린다. 팀원 화면도 따라온다', async ({ browser }) => {
   const ctx = await browser.newContext();
+  await ctx.addInitScript(() => sessionStorage.setItem('modelll.shutdownNoticeSeen', '1'));
   await ctx.addInitScript(() => localStorage.setItem('chen-erd.identity', JSON.stringify({ id: 'e2e-anchor', name: '철수', color: '#E5484D' })));
   const page = await ctx.newPage();
   await page.goto('/');
@@ -34,6 +35,7 @@ test('모서리 연결 점에서 잇고, 끝점을 마름모 변 가운데로 �
 
   // 팀원
   const ctxB = await browser.newContext();
+  await ctxB.addInitScript(() => sessionStorage.setItem('modelll.shutdownNoticeSeen', '1'));
   await ctxB.addInitScript(() => localStorage.setItem('chen-erd.identity', JSON.stringify({ id: 'e2e-anchor-b', name: '영희', color: '#0090FF' })));
   const b = await ctxB.newPage();
   await b.goto(page.url());

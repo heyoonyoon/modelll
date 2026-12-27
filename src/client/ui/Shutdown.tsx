@@ -1,5 +1,5 @@
 /**
- * 서비스 종료 안내. 처음 화면 맨 위의 띠(ShutdownBanner)와 방에 들어올 때 한 번 뜨는 창(ShutdownModal).
+ * 서비스 종료 안내. 처음 화면 맨 위의 띠(ShutdownBanner)와 방에 들어올 때 뜨는 창(ShutdownModal, 탭마다 한 번).
  * 날짜와 남은 날은 shutdown.ts가 지금 시각으로 계산한다.
  */
 import { useEffect, useRef, useState } from 'react';
@@ -21,13 +21,36 @@ export function ShutdownBanner() {
   );
 }
 
+/** 같은 탭에서 이미 본 안내는 다시 띄우지 않는다(새로 고침마다 뜨지 않게). */
+export const SHUTDOWN_SEEN_KEY = 'modelll.shutdownNoticeSeen';
+
+function seen(): boolean {
+  try {
+    return sessionStorage.getItem(SHUTDOWN_SEEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markSeen(): void {
+  try {
+    sessionStorage.setItem(SHUTDOWN_SEEN_KEY, '1');
+  } catch {
+    // 저장할 수 없어도 창은 닫는다
+  }
+}
+
 export function ShutdownModal() {
   const t = useT();
   const locale = useLocale();
   const now = useNow();
   const room = useRoom();
   const title = useTitle();
-  const [open, setOpen] = useState(true);
+  const [open, setOpenState] = useState(() => !seen());
+  const setOpen = (v: boolean) => {
+    if (!v) markSeen();
+    setOpenState(v);
+  };
   const okRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {

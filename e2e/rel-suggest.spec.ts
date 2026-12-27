@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('관계 모델 편집기에서 Tab으로 자동완성 후보를 넣는다', async ({ browser }) => {
   const ctx = await browser.newContext();
+  await ctx.addInitScript(() => sessionStorage.setItem('modelll.shutdownNoticeSeen', '1'));
   await ctx.addInitScript(() => {
     localStorage.setItem('chen-erd.identity', JSON.stringify({ id: 'e2e-sg', name: '영희', color: '#E5484D' }));
     localStorage.setItem(

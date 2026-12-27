@@ -3,6 +3,7 @@ import { expect, test, type Browser, type BrowserContext, type Locator, type Pag
 /** 이름이 저장된 상태로 새 접속자를 만든다(이름 입력 창이 뜨지 않게). 배치는 IE를 크게, 관계 모델과 SQL을 오른쪽에 둔다 */
 async function join(browser: Browser, id: string, name: string, color: string): Promise<{ ctx: BrowserContext; page: Page }> {
   const ctx = await browser.newContext();
+  await ctx.addInitScript(() => sessionStorage.setItem('modelll.shutdownNoticeSeen', '1'));
   await ctx.addInitScript(
     ([i, n, c]) => {
       if (!localStorage.getItem('chen-erd.identity')) localStorage.setItem('chen-erd.identity', JSON.stringify({ id: i, name: n, color: c }));

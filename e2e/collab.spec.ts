@@ -3,6 +3,7 @@ import { expect, test, type Browser, type BrowserContext, type Page } from '@pla
 /** 이름이 저장된 상태로 새 접속자를 만든다(이름 입력 창이 뜨지 않게). */
 async function join(browser: Browser, name: string, color: string): Promise<{ ctx: BrowserContext; page: Page }> {
   const ctx = await browser.newContext();
+  await ctx.addInitScript(() => sessionStorage.setItem('modelll.shutdownNoticeSeen', '1'));
   await ctx.addInitScript(
     ([n, c]) => {
       if (!localStorage.getItem('chen-erd.identity')) {
@@ -129,6 +130,7 @@ test('처음 들어오면 이름을 묻고, 입력한 이름이 다른 사람에
   await ready(a.page);
 
   const ctx = await browser.newContext();
+  await ctx.addInitScript(() => sessionStorage.setItem('modelll.shutdownNoticeSeen', '1'));
   const page = await ctx.newPage();
   await page.goto(a.page.url());
   await page.getByTestId('nickname-input').fill('새내기');
